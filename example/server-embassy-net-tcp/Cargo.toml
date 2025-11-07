@@ -1,0 +1,23 @@
+[package]
+name = "server-embassy-net-tcp"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+embassy-executor = { version = "0.9.1", features = ["arch-std", "executor-thread"] }
+embassy-net = { version = "0.7.1", features = ["dhcpv4", "std", "tcp"] }
+embassy-net-tuntap = "0.1.0"
+
+env_logger = "0.11.8"
+log = "0.4.28"
+rand_core = { version = "0.9.3", features = ["os_rng", "std"] }
+static_cell = "2.1.1"
+
+
+postcard = { version = "1" }
+postcard-rpc = { version = "0.12", features = ["embedded-io-async-0_6-server"] }
+postcard-schema = { version = "0.2.0", features = ["derive"] }
+embassy-time = { version = "0.5.0", features = ["std"] }
+
+[patch.crates-io]
+postcard-rpc = { path = "../../source/postcard-rpc" }
